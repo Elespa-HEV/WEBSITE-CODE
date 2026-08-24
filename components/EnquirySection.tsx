@@ -243,7 +243,7 @@ export default function EnquirySection() {
                   <p className="text-[12px] font-bold text-[#525252] tracking-wider uppercase mb-1">Office</p>
                   <p className="text-[14px] font-medium text-[#525252] leading-relaxed">
                     ELESPA Office, B Wing, JSCOE,<br />
-                    Handewadi, Satar Nagar, Hadapsar,<br />
+                    Handewadi, Satav Nagar, Hadapsar,<br />
                     Pune, Maharashtra 411028
                   </p>
                 </div>

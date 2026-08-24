@@ -50,7 +50,7 @@ const modes = [
 ];
 
 export default function HybridTechnology() {
-  const [activeMode, setActiveMode] = useState(2); // Default to hybrid (now index 2)
+  const [activeMode, setActiveMode] = useState(0); // Default to electric (index 0)
   const containerRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({

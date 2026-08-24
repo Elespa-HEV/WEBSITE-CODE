@@ -131,6 +131,18 @@ export default function Hero() {
           >
             <a
               href="#technology-modes"
+              onClick={(e) => {
+                e.preventDefault();
+                const element = document.getElementById("technology-modes");
+                if (element) {
+                  const elementPosition = element.getBoundingClientRect().top;
+                  const offsetPosition = elementPosition + window.pageYOffset - 60;
+                  window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                  });
+                }
+              }}
               className="inline-flex items-center justify-center rounded-full px-7 py-2.5 text-sm font-bold text-black bg-[var(--accent-yellow)] border-none transition-colors duration-300 hover:bg-[#E0A800]"
             >
               Explore ELESPA
