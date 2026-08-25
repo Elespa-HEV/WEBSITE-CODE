@@ -7,24 +7,32 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import Link from "next/link";
+
 const products = [
   {
     id: "01",
-    title: "Electric Mode",
-    description: "Silent, zero-emission commuting powered entirely by our advanced lithium-ion battery system.",
-    bg: "/assets/x6.png"
+    title: "Retro-Kitting Kit",
+    description: "Transform your existing petrol two-wheeler into a smart hybrid vehicle with ELESPA’s plug-in hybrid retrofit technology.",
+    bg: "/images/product-lineup/retrofit.png",
+    href: "/products/retrofit",
+    cta: "Explore Retrofit Kit"
   },
   {
     id: "02",
-    title: "Petrol Mode",
-    description: "Switch to ICE for long highway stretches. No range anxiety, instant refuelling anywhere.",
-    bg: "/assets/x5.png"
+    title: "B2B Fleet & Enterprise",
+    description: "Power business mobility with scalable hybrid solutions for fleets, deliveries, employee mobility and enterprise transportation.",
+    bg: "/images/product-lineup/b2b.jpeg",
+    href: "/business",
+    cta: "Explore B2B Solutions"
   },
   {
     id: "03",
-    title: "Hybrid Mode",
-    description: "Combined electric and petrol power for maximum torque, acceleration and extended range.",
-    bg: "/assets/hybrid_pic.jpeg"
+    title: "B2C Mobility",
+    description: "Experience smarter urban mobility with ELESPA — flexible, connected and designed for everyday riders.",
+    bg: "/images/product-lineup/b2c.jpeg",
+    href: "/products",
+    cta: "Explore B2C"
   }
 ];
 
@@ -74,32 +82,33 @@ export default function EcosystemGrid() {
                 Our Product Lineup
               </h2>
               <p className="text-[14px] text-[#525252] leading-relaxed">
-                India’s first parallel hybrid electric scooter. Three riding modes, one intelligent platform — designed for the way you move.
+                Three ways to experience ELESPA. Retrofit your existing vehicle, power your business, or choose smarter mobility for everyday life.
               </p>
             </div>
             <p className="text-[14px] text-[#525252] font-medium tracking-wide text-left md:text-right md:pb-2">
-              Three modes. <span className="text-[var(--accent-yellow)] font-bold">One smart scooter.</span>
+              Three solutions. <span className="text-[var(--accent-yellow)] font-bold">One intelligent mobility platform.</span>
             </p>
           </div>
 
           {/* Cards Grid */}
           <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:h-[420px] min-h-[350px]">
             {products.map((product) => (
-              <div
+              <Link
                 key={product.id}
-                className="group relative rounded-2xl overflow-hidden bg-[#1A1A1A] isolation-isolate flex flex-col justify-between p-6 cursor-pointer border border-white/10 hover:border-[var(--accent-yellow)]/40 transition-colors duration-300"
+                href={product.href}
+                className="group relative rounded-2xl overflow-hidden bg-[#1A1A1A] isolation-isolate flex flex-col justify-between p-6 cursor-pointer border border-white/10 hover:border-[var(--accent-yellow)]/40 hover:-translate-y-1 transition-all duration-300"
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0c] to-[#1a1a1e] z-0" />
                 <div className="absolute inset-0 z-0 overflow-hidden opacity-85 group-hover:opacity-100 transition-opacity duration-500">
                   <img
                     src={product.bg}
                     alt={product.title}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-standard)] scale-[1.20] group-hover:scale-[1.28]"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-[var(--ease-standard)] scale-100 group-hover:scale-[1.05]"
                   />
                 </div>
 
                 {/* Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-transparent to-black/80 z-10 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/50 z-10 pointer-events-none" />
 
                 {/* Top Content */}
                 <div className="relative z-20 flex flex-col items-start transform transition-transform duration-500 ease-[var(--ease-standard)] group-hover:translate-y-1">
@@ -113,12 +122,12 @@ export default function EcosystemGrid() {
                 </div>
 
                 {/* Bottom Arrow */}
-                <div className="relative z-20 mt-8">
-                  <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center transition-all duration-300 ease-out group-hover:bg-[var(--accent-yellow)] shadow-lg">
+                <div className="relative z-20 mt-8 flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center transition-all duration-300 ease-out group-hover:bg-[var(--accent-yellow)] shadow-lg shrink-0">
                     <ArrowRight size={16} strokeWidth={2.5} className="transform transition-transform duration-300 group-hover:translate-x-0.5" />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
