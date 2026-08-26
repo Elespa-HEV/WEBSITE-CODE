@@ -12,7 +12,7 @@ import Link from "next/link";
 const products = [
   {
     id: "01",
-    title: "Retro-Kitting Kit",
+    title: "Retro-Fitting Kit",
     description: "Transform your existing petrol two-wheeler into a smart hybrid vehicle with ELESPA’s plug-in hybrid retrofit technology.",
     bg: "/images/product-lineup/retrofit.png",
     href: "/products/retrofit",

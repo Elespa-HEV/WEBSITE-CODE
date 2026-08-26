@@ -18,7 +18,7 @@ export default function BusinessPage() {
           playsInline
           className="object-cover w-full h-full opacity-40"
         >
-          <source src="/B2B.mp4" type="video/mp4" />
+          <source src="/B2B_aj_gwr_video_mvp.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-[#0A0A0A] opacity-80" />
       </div>
@@ -29,7 +29,8 @@ export default function BusinessPage() {
           B2B Fleet & Enterprise
         </h1>
         <p className="text-lg md:text-xl text-[#A3A3A3] text-center max-w-2xl mb-12">
-          Power business mobility with scalable hybrid solutions for fleets, deliveries, employee mobility and enterprise transportation. Coming soon.
+          Power business mobility with scalable hybrid solutions for fleets, deliveries, employee mobility and enterprise transportation.<br /><br />
+          <span className="text-[#FFC107] font-semibold">Coming soon.</span>
         </p>
       </div>
     </div>

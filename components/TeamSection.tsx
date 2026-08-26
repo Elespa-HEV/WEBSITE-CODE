@@ -8,7 +8,7 @@ const directors = [
   {
     name: "Prathamesh Choudhary",
     role: "Managing Director",
-    photo: "/assets/prathamesh_new.jpeg",
+    photo: "/assets/sir.png",
     shortBio: "BE Mechanical & MBA from SPPU, Pune. 5+ years in automotive design, testing & marketing. 12 State, 8 National, and 1 International Award winner.",
     fullBio: `BE Mechanical Engineer & MBA in Marketing and Operations & Supply Chain Management from SPPU, Pune. 5+ years in automotive design, testing, marketing, and supply chain strategies. Won around 12 State Awards, 8 National Awards and 1 International Award. Featured as the cover page of CEO Insights Magazine among all Shortlisted "TOP 10 Best Startup CEO's in 2022". He is the only innovator cum entrepreneur who brought forward the concept of Hybrid Electric Scooters/Mopeds/Bikes into the market. His vision has been to electrify India by converting existing vehicles into Hybrid Electric Vehicles, thereby reducing pollution and consumption of fossil fuels.`,
   },
