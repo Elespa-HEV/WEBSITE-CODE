@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Syncopate } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/lib/lenis-provider";
@@ -15,6 +15,14 @@ const syncopate = Syncopate({
   weight: ["400", "700"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  colorScheme: "light dark",
+};
+
 export const metadata: Metadata = {
   title: "ELESPA HEV | India's Next Mobility",
   description: "Building India's intelligent hybrid mobility platform for a smarter, cleaner and more connected tomorrow.",
@@ -25,6 +33,10 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico",
     apple: "/favicon.png",
+  },
+  other: {
+    "color-scheme": "light dark",
+    "supported-color-schemes": "light dark",
   },
 };
 

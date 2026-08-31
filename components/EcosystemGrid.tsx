@@ -66,17 +66,17 @@ export default function EcosystemGrid() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} className="bg-[#F5F5F5] text-[#0A0A0A] pt-10 lg:pt-12 pb-10 lg:pb-14 overflow-hidden relative">
+    <section ref={containerRef} className="bg-[#F5F5F5] text-[#0A0A0A] pt-10 lg:pt-12 pb-10 lg:pb-14 overflow-hidden relative" style={{ colorScheme: "light" }}>
       <div className="container relative z-10">
 
         {/* White Bordered Container */}
-        <div className="bg-white rounded-3xl p-8 lg:p-12 border border-[var(--border-subtle)] shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-3xl p-4 sm:p-8 lg:p-12 border border-[var(--border-subtle)] shadow-sm relative overflow-hidden" style={{ colorScheme: "light" }}>
 
           {/* Yellow left accent */}
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--accent-yellow)] opacity-60" />
 
           {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10 relative z-10">
             <div className="flex flex-col gap-2 max-w-xl">
               <h2 className="font-display font-black text-3xl md:text-4xl tracking-tight text-[#0A0A0A]">
                 Our Product Lineup
@@ -97,6 +97,7 @@ export default function EcosystemGrid() {
                 key={product.id}
                 href={product.href}
                 className="group relative rounded-2xl overflow-hidden bg-[#1A1A1A] isolation-isolate flex flex-col justify-between p-6 cursor-pointer border border-white/10 hover:border-[var(--accent-yellow)]/40 hover:-translate-y-1 transition-all duration-300"
+                style={{ colorScheme: "dark" }}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-[#0a0a0c] to-[#1a1a1e] z-0" />
                 <div className="absolute inset-0 z-0 overflow-hidden opacity-85 group-hover:opacity-100 transition-opacity duration-500">

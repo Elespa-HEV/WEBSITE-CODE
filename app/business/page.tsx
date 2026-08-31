@@ -4,7 +4,7 @@ import { X } from "lucide-react";
 
 export default function BusinessPage() {
   return (
-    <div className="relative min-h-screen bg-[#0A0A0A] text-white pt-32 pb-24 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden">
+    <div className="relative min-h-screen bg-[#0A0A0A] text-white pt-32 pb-24 px-6 md:px-12 flex flex-col items-center justify-center overflow-hidden" style={{ colorScheme: "dark" }}>
       <Link href="/#products" className="absolute top-8 left-8 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-md transition-colors duration-300 z-50">
         <X size={24} />
       </Link>

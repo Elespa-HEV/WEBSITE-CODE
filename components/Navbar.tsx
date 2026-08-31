@@ -102,6 +102,7 @@ export default function Navbar() {
         }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 right-0 h-[80px] z-50 flex items-center border-b"
+        style={{ colorScheme: "dark" }}
       >
         <div className="container flex items-center justify-between">
           {/* Logo */}
@@ -190,6 +191,7 @@ export default function Navbar() {
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-40 bg-[var(--bg-primary)] flex flex-col justify-center items-center"
+            style={{ colorScheme: "dark" }}
           >
             <div className="flex flex-col items-center gap-8">
               {NAV_LINKS.map((link, index) => (

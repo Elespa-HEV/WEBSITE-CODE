@@ -16,7 +16,7 @@ const advisors = [
 
 export default function AdvisorsGrid() {
   return (
-    <section className="bg-[#111] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16">
+    <section className="bg-[#111] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16" style={{ colorScheme: "dark" }}>
       <div className="container relative z-10">
         {/* Section Header */}
         <div className="text-center mb-14 lg:mb-18">
@@ -51,7 +51,7 @@ export default function AdvisorsGrid() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 max-w-5xl mx-auto">
           {advisors.map((advisor, i) => (
             <motion.div
               key={advisor.name}

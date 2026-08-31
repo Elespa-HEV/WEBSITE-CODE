@@ -43,14 +43,15 @@ function computeStep(): number {
   // Center card intrinsic widths (matching Tailwind classes below)
   let cw: number;
   if (vw < 768) {
-    cw = Math.min(220, vw * 0.42); // w-[min(220px,42vw)]
+    cw = Math.min(220, vw * 0.44); // w-[min(200px,44vw)]
   } else if (vw < 1024) {
     cw = 256; // md:w-64
   } else {
     cw = 288; // lg:w-72
   }
-  // step = half-center + gap(20px) + half-side-visual (side visual = cw * 0.8)
-  return Math.round(cw / 2 + 20 + (cw * 0.8) / 2);
+  // step = half-center + gap(16px on mobile, 20px on desktop) + half-side-visual (side visual = cw * 0.8)
+  const gap = vw < 768 ? 16 : 20;
+  return Math.round(cw / 2 + gap + (cw * 0.8) / 2);
 }
 
 // Shared easing — premium smooth ease-in-out
@@ -87,6 +88,7 @@ export default function SupportedBy() {
     <section
       id="supported-by"
       className="bg-[#FAFAFA] text-[#0A0A0A] relative overflow-hidden pt-10 lg:pt-12 pb-10 lg:pb-14 scroll-mt-20"
+      style={{ colorScheme: "light" }}
     >
       <div className="container relative z-10">
 
@@ -134,7 +136,7 @@ export default function SupportedBy() {
           */}
           <div
             className="relative w-full max-w-4xl overflow-hidden
-                        h-[min(160px,30vw)] md:h-44 lg:h-52"
+                        h-28 sm:h-36 md:h-44 lg:h-52"
           >
             {supporters.map((supporter, i) => {
               const relPos   = getRelPos(i, activeIndex);
@@ -160,17 +162,18 @@ export default function SupportedBy() {
                   {/* Inner card — scale + opacity animate here */}
                   <motion.div
                     className={`
-                      group relative bg-white rounded-3xl border
+                      group relative bg-white rounded-2xl md:rounded-3xl border
                       shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]
                       flex items-center justify-center overflow-hidden
                       transition-[border-color,box-shadow] duration-300
-                      w-[min(220px,42vw)] h-[min(160px,30vw)] md:w-64 md:h-44 lg:w-72 lg:h-52
+                      w-[min(200px,44vw)] h-28 sm:w-[min(220px,42vw)] sm:h-36 md:w-64 md:h-44 lg:w-72 lg:h-52
                       flex-shrink-0
                       ${isCenter
                         ? "border-[var(--accent-yellow)]/40 hover:border-[var(--accent-yellow)]/70 hover:shadow-xl cursor-default"
                         : "border-gray-200 hover:border-[var(--accent-yellow)]/50 hover:shadow-md cursor-pointer"
                       }
                     `}
+                    style={{ willChange: "transform, opacity", colorScheme: "light" }}
                     animate={{
                       scale:   isCenter ? 1 : 0.8,
                       opacity: isCenter ? 1 : isVisible ? 0.62 : 0,
@@ -186,7 +189,6 @@ export default function SupportedBy() {
                     */
                     whileHover={!isCenter ? { scale: 0.85 } : undefined}
                     onClick={!isCenter ? () => advance(relPos > 0 ? 1 : -1) : undefined}
-                    style={{ willChange: "transform, opacity" }}
                   >
                     {/* Hover lift layer — same as original */}
                     <div className="absolute inset-0 rounded-3xl transition-transform duration-300 group-hover:-translate-y-1 pointer-events-none" />

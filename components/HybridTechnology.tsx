@@ -65,6 +65,7 @@ export default function HybridTechnology() {
       id="technology-modes"
       ref={containerRef}
       className="bg-[#0a0a0c] text-white relative overflow-hidden pt-6 lg:pt-8 pb-10 lg:pb-14"
+      style={{ colorScheme: "dark" }}
     >
       {/* Subtle grid background */}
       <div
@@ -126,7 +127,7 @@ export default function HybridTechnology() {
           transition={{ delay: 0.3 }}
           className="flex justify-center mb-10"
         >
-          <div className="relative flex items-center bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] rounded-full p-1.5">
+          <div className="relative flex items-center bg-white/[0.04] backdrop-blur-sm border border-white/[0.08] rounded-full p-1.5 max-w-full">
             {/* Sliding indicator */}
             <motion.div
               className="absolute top-1.5 bottom-1.5 rounded-full"
@@ -144,7 +145,7 @@ export default function HybridTechnology() {
               <button
                 key={mode.id}
                 onClick={() => setActiveMode(i)}
-                className={`relative z-10 flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-colors duration-300 ${
+                className={`relative z-10 flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-semibold transition-colors duration-300 ${
                   activeMode === i ? "text-white" : "text-white/40 hover:text-white/70"
                 }`}
               >
@@ -161,7 +162,7 @@ export default function HybridTechnology() {
           {/* Left: Active mode details */}
           <div className="order-2 lg:order-1">
             {/* Fixed-height container prevents layout shift when switching modes */}
-            <div className="relative min-h-[560px] md:min-h-[480px] lg:min-h-[460px]">
+            <div className="relative min-h-[480px] sm:min-h-[500px] md:min-h-[480px] lg:min-h-[460px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeMode}
@@ -237,7 +238,7 @@ export default function HybridTechnology() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="relative w-[320px] h-[320px] md:w-[400px] md:h-[400px]"
+              className="relative w-[270px] h-[270px] sm:w-[320px] sm:h-[320px] md:w-[400px] md:h-[400px] max-w-full"
             >
               {/* Outer ring — pointer-events-none so clicks pass through to buttons */}
               <div className="absolute inset-0 rounded-full border border-white/[0.06] pointer-events-none" />
@@ -272,7 +273,7 @@ export default function HybridTechnology() {
                         />
                       )}
                       <motion.div
-                        className="w-14 h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center border-2 transition-colors duration-300"
+                        className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full flex items-center justify-center border-2 transition-colors duration-300"
                         animate={{
                           backgroundColor: isActive ? mode.accent + "20" : "rgba(255,255,255,0.03)",
                           borderColor: isActive ? mode.accent : "rgba(255,255,255,0.08)",
@@ -280,7 +281,7 @@ export default function HybridTechnology() {
                         }}
                       >
                         <mode.icon
-                          size={22}
+                          size={20}
                           strokeWidth={2}
                           className="transition-colors duration-300"
                           style={{ color: isActive ? mode.accent : "rgba(255,255,255,0.3)" }}
@@ -300,7 +301,7 @@ export default function HybridTechnology() {
               {/* Center hub */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <motion.div
-                  className="w-24 h-24 md:w-28 md:h-28 rounded-full border-2 flex flex-col items-center justify-center"
+                  className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border-2 flex flex-col items-center justify-center"
                   animate={{
                     borderColor: modes[activeMode].accent + "40",
                     boxShadow: `0 0 60px ${modes[activeMode].accent}15, inset 0 0 30px ${modes[activeMode].accent}08`,

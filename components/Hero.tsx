@@ -45,6 +45,7 @@ export default function Hero() {
     <section 
       ref={containerRef}
       className="relative min-h-[100vh] w-full overflow-hidden flex flex-col justify-center pt-24 pb-8"
+      style={{ colorScheme: "dark" }}
       onMouseMove={handleMouseMove}
     >
       {/* Background Image & Overlay */}
@@ -70,9 +71,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
       </motion.div>
 
-
-
-      <div className="container relative z-10 flex-1 flex flex-col justify-center translate-y-[-5%]">
+      <div className="container relative z-10 flex-1 flex flex-col justify-center translate-y-0 md:translate-y-[-5%]">
         <div className="max-w-[550px]">
           {/* Eyebrow */}
           <motion.div
@@ -85,7 +84,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Headline */}
-          <h1 className="font-display font-bold leading-[1.02] md:leading-[0.98] tracking-tight mb-5 text-white text-[2.75rem] md:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-display font-bold leading-[1.05] sm:leading-[1.02] md:leading-[0.98] tracking-tight mb-5 text-white text-[2.25rem] sm:text-[2.75rem] md:text-5xl lg:text-[3.5rem]">
             <motion.div 
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -167,7 +166,6 @@ export default function Hero() {
           </motion.div>
         </div>
 
-
       </div>
 
       {/* Bottom Floating Bar */}
@@ -175,11 +173,11 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-8 left-0 right-0 z-20 pointer-events-none"
+        className="relative md:absolute md:bottom-8 left-0 right-0 z-20 mt-8 md:mt-0 pointer-events-auto md:pointer-events-none"
       >
-        <div className="container flex flex-col md:flex-row items-end justify-between gap-4 pointer-events-auto">
+        <div className="container flex flex-col md:flex-row items-center md:items-end justify-between gap-4 pointer-events-auto">
           
-          <div className="flex items-center gap-4 mb-2 md:mb-0">
+          <div className="hidden md:flex items-center gap-4 mb-2 md:mb-0">
             <motion.button 
               animate={{ y: [0, 5, 0] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
@@ -192,17 +190,17 @@ export default function Hero() {
             </span>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 items-center bg-black/20 backdrop-blur-xl border border-white/10 rounded-full px-8 py-4">
+          <div className="w-full md:w-auto grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-3 sm:gap-6 items-center bg-black/40 md:bg-black/20 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-full px-4 py-3 sm:px-6 sm:py-3.5 md:px-8 md:py-4">
             {[
               { icon: Leaf, label: "Lower Emissions" },
               { icon: BatteryCharging, label: "Longer Range" },
               { icon: MapPin, label: "Connected Rides" },
               { icon: Cpu, label: "AI Enabled" }
             ].map((feature, i) => (
-              <div key={i} className="flex items-center gap-3">
+              <div key={i} className="flex items-center gap-2 sm:gap-3 justify-center sm:justify-start">
                 {i > 0 && <div className="hidden md:block w-[1px] h-4 bg-white/10 mr-3" />}
-                <feature.icon size={18} className="text-white" strokeWidth={1.5} />
-                <span className="text-xs font-semibold text-white/90 tracking-wide">{feature.label}</span>
+                <feature.icon size={18} className="text-white shrink-0" strokeWidth={1.5} />
+                <span className="text-xs font-semibold text-white/90 tracking-wide text-center sm:text-left">{feature.label}</span>
               </div>
             ))}
           </div>

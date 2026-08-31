@@ -47,7 +47,7 @@ export default function TeamSection() {
   const [expandedDirector, setExpandedDirector] = useState<number | null>(null);
 
   return (
-    <section id="team" className="bg-[#0a0a0c] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16">
+    <section id="team" className="bg-[#0a0a0c] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16" style={{ colorScheme: "dark" }}>
       {/* Subtle background pattern */}
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -156,14 +156,14 @@ export default function TeamSection() {
             {/* Backdrop */}
             <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
 
-            {/* Modal — fixed height, no outer scrollbar */}
+            {/* Modal — fixed height with internal scrolling */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="relative bg-[#111] border border-white/10 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden"
-              style={{ height: "min(85vh, 700px)" }}
+              style={{ height: "min(85vh, 700px)", colorScheme: "dark" }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close button */}
@@ -177,8 +177,8 @@ export default function TeamSection() {
 
               {/* Desktop: side-by-side | Mobile: stacked */}
               <div className="flex flex-col md:flex-row h-full">
-                {/* Photo panel — full-bleed, covers entire left side */}
-                <div className="relative flex-shrink-0 w-full md:w-[42%] h-[280px] md:h-full">
+                {/* Photo panel */}
+                <div className="relative flex-shrink-0 w-full md:w-[42%] h-[200px] sm:h-[240px] md:h-full">
                   <img
                     src={directors[expandedDirector].photo}
                     alt={`${directors[expandedDirector].name} — ${directors[expandedDirector].role}`}
@@ -186,9 +186,9 @@ export default function TeamSection() {
                   />
                 </div>
 
-                {/* Content panel — no scroll, compact to fit viewport */}
-                <div className="flex-1 flex flex-col justify-center">
-                  <div className="p-6 md:p-8">
+                {/* Content panel with smooth scroll on mobile */}
+                <div className="flex-1 flex flex-col justify-start md:justify-center overflow-y-auto modal-scroll">
+                  <div className="p-5 sm:p-6 md:p-8">
                     <div className="mb-4">
                       <h3 className="font-display font-black text-xl md:text-2xl text-white mb-1.5">
                         {directors[expandedDirector].name}

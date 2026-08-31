@@ -17,7 +17,7 @@ const quickLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] text-white relative overflow-hidden">
+    <footer className="bg-[#050505] text-white relative overflow-hidden" style={{ colorScheme: "dark" }}>
       {/* Top gradient line */}
       <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[var(--accent-yellow)]/20 to-transparent" />
 

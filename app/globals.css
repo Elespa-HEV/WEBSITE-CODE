@@ -20,6 +20,10 @@
 }
 
 :root {
+  color-scheme: light dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+
   --bg-primary: #0A0A0A;
   --bg-secondary: #111111;
   --text-primary: #FFFFFF;
@@ -28,6 +32,12 @@
   --accent-green: #4ADE80;
   --accent-blue: #38BDF8;
   --border-subtle: rgba(255,255,255,0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -62,6 +72,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
 /* Custom Selection */
 ::selection {
   background-color: var(--accent-yellow);
@@ -84,8 +100,14 @@ section {
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 }
 @media (min-width: 1024px) {
   .container {

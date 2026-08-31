@@ -38,7 +38,7 @@ export default function MissionSection() {
   const [activePillar, setActivePillar] = useState(0);
 
   return (
-    <section id="mission" className="bg-[#0a0a0c] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16">
+    <section id="mission" className="bg-[#0a0a0c] text-white relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16" style={{ colorScheme: "dark" }}>
       {/* Subtle radial glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-[var(--accent-yellow)] opacity-[0.02] rounded-full blur-[200px] pointer-events-none" />
 
@@ -204,8 +204,8 @@ export default function MissionSection() {
             UN SDG Alignment
           </motion.h3>
 
-          <div className="flex justify-center overflow-x-auto pb-1">
-            <div className="flex flex-row gap-3">
+          <div className="flex justify-start md:justify-center overflow-x-auto pb-2 px-2 md:px-0">
+            <div className="flex flex-row gap-3 min-w-max mx-auto">
               {sdgAlignments.map((sdg, i) => (
                 <motion.div
                   key={sdg.number}

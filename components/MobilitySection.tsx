@@ -77,7 +77,7 @@ export default function MobilitySection() {
     <section 
       ref={containerRef}
       className="bg-[#F5F5F3] text-[#0A0A0A] relative overflow-hidden"
-      style={{ paddingTop: '40px', paddingBottom: '48px' }}
+      style={{ paddingTop: '40px', paddingBottom: '48px', colorScheme: 'light' }}
     >
       {/* Subtle dot grid background */}
       <div 
@@ -97,7 +97,7 @@ export default function MobilitySection() {
           <div className="w-full lg:w-[30%] flex flex-col items-start text-left lg:pr-8 order-1">
             <SplitText 
               text="Redefining Urban Mobility" 
-              className="font-display font-black text-[2.5rem] md:text-[3rem] lg:text-[3.25rem] leading-[1.05] mb-6 tracking-tight text-[#0A0A0A]"
+              className="font-display font-black text-[2.1rem] sm:text-[2.5rem] md:text-[3rem] lg:text-[3.25rem] leading-[1.05] mb-6 tracking-tight text-[#0A0A0A]"
             />
             
             <BlurText 
@@ -110,7 +110,7 @@ export default function MobilitySection() {
           </div>
 
           {/* CENTER COLUMN: Scooter Image (~40%) */}
-          <div className="w-full lg:w-[40%] relative flex items-center justify-center order-2 py-6 lg:py-0">
+          <div className="w-full lg:w-[40%] relative flex items-center justify-center order-2 py-6 lg:py-0 overflow-hidden">
             
             {/* Large faint "HEV" watermark behind scooter */}
             <motion.div
@@ -118,10 +118,10 @@ export default function MobilitySection() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, delay: 0.3 }}
-              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden"
             >
               <span 
-                className="font-display font-black text-[12rem] md:text-[16rem] lg:text-[18rem] tracking-[0.05em] text-transparent"
+                className="font-display font-black text-[6.5rem] sm:text-[10rem] md:text-[16rem] lg:text-[18rem] tracking-[0.05em] text-transparent select-none"
                 style={{
                   WebkitTextStroke: '1.5px rgba(0,0,0,0.04)',
                   lineHeight: 1,
@@ -145,6 +145,7 @@ export default function MobilitySection() {
                 loop
                 muted
                 playsInline
+                preload="auto"
                 className="w-full h-auto object-cover rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.15)]"
               />
             </motion.div>

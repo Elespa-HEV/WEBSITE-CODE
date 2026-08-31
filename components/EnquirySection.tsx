@@ -33,7 +33,7 @@ export default function EnquirySection() {
   };
 
   return (
-    <section id="enquiry" className="bg-[#FAFAFA] text-[#0A0A0A] relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16">
+    <section id="enquiry" className="bg-[#FAFAFA] text-[#0A0A0A] relative overflow-hidden pt-10 lg:pt-12 pb-12 lg:pb-16" style={{ colorScheme: "light" }}>
       {/* Subtle grid background */}
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -98,7 +98,7 @@ export default function EnquirySection() {
                     onChange={handleChange}
                     required
                     autoComplete="off"
-                    className="w-full appearance-none bg-white border border-black/10 rounded-xl px-5 py-4 text-[15px] text-[#0A0A0A] font-medium focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all cursor-pointer"
+                    className="w-full appearance-none bg-white border border-black/10 rounded-xl px-5 py-4 text-[16px] md:text-[15px] text-[#0A0A0A] font-medium focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all cursor-pointer"
                   >
                     <option value="">Select enquiry type</option>
                     {enquiryTypes.map((type) => (
@@ -124,7 +124,7 @@ export default function EnquirySection() {
                     required
                     autoComplete="name"
                     placeholder="Your name"
-                    className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
+                    className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[16px] md:text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
                   />
                 </div>
                 <div>
@@ -140,7 +140,7 @@ export default function EnquirySection() {
                     required
                     autoComplete="tel"
                     placeholder="+91 XXXXX XXXXX"
-                    className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
+                    className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[16px] md:text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
                   />
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function EnquirySection() {
                   required
                   autoComplete="email"
                   placeholder="you@example.com"
-                  className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
+                  className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[16px] md:text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all"
                 />
               </div>
 
@@ -176,7 +176,7 @@ export default function EnquirySection() {
                   rows={4}
                   autoComplete="off"
                   placeholder="Tell us about your requirements..."
-                  className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all resize-none"
+                  className="w-full bg-white border border-black/10 rounded-xl px-5 py-4 text-[16px] md:text-[15px] text-[#0A0A0A] font-medium placeholder:text-[#aaa] focus:outline-none focus:border-[var(--accent-yellow)] focus:ring-2 focus:ring-[var(--accent-yellow)]/20 transition-all resize-none"
                 />
               </div>
 
